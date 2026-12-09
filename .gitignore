@@ -14,9 +14,7 @@ ENV/
 .env
 .streamlit/secrets.toml
 
-# Cached Fed statements (regenerated at runtime)
-data/statements/*
-!data/statements/.gitkeep
+# Fed statements are committed so the results rerun offline (scripts/summarize.py --frozen)
 
 # Generated outputs
 outputs/*.csv

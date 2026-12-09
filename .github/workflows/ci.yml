@@ -10,3 +10,6 @@ jobs:
           python-version: "3.12"
       - run: pip install pytest pandas numpy scikit-learn fredapi python-dotenv beautifulsoup4 lxml requests
       - run: python -m pytest -q
+      - name: results rerun offline from the committed snapshot
+        run: python scripts/summarize.py --frozen && git diff --exit-code outputs/summary.md
+      - run: python scripts/render_readme.py --check
